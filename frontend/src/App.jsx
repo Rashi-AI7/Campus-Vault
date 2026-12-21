@@ -75,12 +75,12 @@ export default function App() {
 
   if (!token) return <Auth onDone={signIn} />;
   if (offline && !data) return <p className="p-8 text-center text-sm">Cannot reach the backend. Start it with <b>npm run dev</b> in the project root.</p>;
-  if (!data) return <p className="p-8 text-center text-sm text-stone-500">Loading...</p>;
+  if (!data) return <p className="p-8 text-center text-sm text-slate-500">Loading...</p>;
 
   const pending = data.rentals.filter((r) => r.owner === data.me && r.status === 'REQUESTED').length;
 
   return (
-    <div className="max-w-md mx-auto min-h-screen bg-stone-50 relative shadow-xl">
+    <div className="max-w-md mx-auto min-h-screen bg-slate-50 relative shadow-xl">
       <Header balance={data.balance} name={data.me} onLogout={() => { api.logout().catch(() => {}); signIn(null); }} />
       <main className="px-4 pt-4 pb-28">
         {tab === 'explore' && <Explore items={data.items} me={data.me} onPick={setPicked} say={say} />}
