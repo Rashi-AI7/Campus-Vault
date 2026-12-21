@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { api } from './api.js';
+import { api, session } from './api.js';
+import Auth from './pages/Auth.jsx';
 import Header from './components/Header.jsx';
 import BottomNav from './components/BottomNav.jsx';
 import RentModal from './components/RentModal.jsx';
@@ -15,6 +16,7 @@ export default function App() {
   const [tab, setTab] = useState('explore');
   const [picked, setPicked] = useState(null);
   const [toast, setToast] = useState(null);
+  const [token, setToken] = useState(session.get());
   const timer = useRef();
 
   const say = (m) => {
@@ -23,9 +25,24 @@ export default function App() {
     timer.current = setTimeout(() => setToast(null), 2600);
   };
 
+  const signIn = (t) => {
+    session.set(t);
+    setToken(t);
+    setData(null);
+    setTab('explore');
+    setPicked(null);
+  };
+
+  // Load on login, then refresh so the other user's actions show up.
   useEffect(() => {
-    api.state().then((d) => setData(d.state)).catch(() => setOffline(true));
-  }, []);
+    if (!token) return;
+    const load = () => api.state()
+      .then((d) => { if (session.get() === token) { setData(d.state); setOffline(false); } })
+      .catch((e) => (e.status === 401 ? signIn(null) : setOffline(true)));
+    load();
+    const id = setInterval(load, 4000);
+    return () => clearInterval(id);
+  }, [token]);
 
   // Runs a backend action, updates state, shows the message. Returns true on success.
   const act = async (fn) => {
@@ -35,6 +52,7 @@ export default function App() {
       say(d.message);
       return true;
     } catch (e) {
+      if (e.status === 401) signIn(null);
       say(e.message);
       return false;
     }
@@ -55,14 +73,15 @@ export default function App() {
     return ok;
   };
 
-  if (offline) return <p className="p-8 text-center text-sm">Cannot reach the backend. Start it with <b>npm run dev</b> in the project root.</p>;
+  if (!token) return <Auth onDone={signIn} />;
+  if (offline && !data) return <p className="p-8 text-center text-sm">Cannot reach the backend. Start it with <b>npm run dev</b> in the project root.</p>;
   if (!data) return <p className="p-8 text-center text-sm text-slate-500">Loading...</p>;
 
   const pending = data.rentals.filter((r) => r.owner === data.me && r.status === 'REQUESTED').length;
 
   return (
     <div className="max-w-md mx-auto min-h-screen bg-slate-50 relative shadow-xl">
-      <Header balance={data.balance} />
+      <Header balance={data.balance} name={data.me} onLogout={() => { api.logout().catch(() => {}); signIn(null); }} />
       <main className="px-4 pt-4 pb-28">
         {tab === 'explore' && <Explore items={data.items} me={data.me} onPick={setPicked} say={say} />}
         {tab === 'list' && <ListItem onSubmit={listItem} />}

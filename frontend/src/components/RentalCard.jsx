@@ -7,7 +7,7 @@ export default function RentalCard({ r, item, me, actions, hint }) {
   const other = mine ? r.owner : r.borrower;
   const step = STEPS.indexOf(r.status);
 
-  const Demo = ({ text, onClick }) => (
+  const Demo = ({ text, onClick }) => r.demo && (
     <button onClick={onClick} className="mt-3 w-full border border-dashed border-indigo-300 text-indigo-700 text-xs font-bold rounded-lg py-2 bg-indigo-50 active:scale-95">{text}</button>
   );
   const OtpBox = ({ label, code }) => (
