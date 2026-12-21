@@ -12,7 +12,7 @@ export default function ListItem({ onSubmit }) {
     <div className="space-y-3">
       <div>
         <h2 className="disp text-2xl font-extrabold">List an item</h2>
-        <p className="text-sm text-slate-500">Earn <b className="text-amber-600">+20 Coins</b> the moment it goes live.</p>
+        <p className="text-sm text-stone-500">Earn <b className="text-amber-600">+20 Coins</b> the moment it goes live.</p>
       </div>
       <input className={INPUT} placeholder="Title (e.g. Grey Formal Trousers)" value={f.title} onChange={set('title')} />
       <div className="grid grid-cols-2 gap-3">
