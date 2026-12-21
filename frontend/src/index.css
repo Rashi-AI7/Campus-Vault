@@ -4,9 +4,9 @@
 
 :root { padding-top: env(safe-area-inset-top, 0px); color-scheme: light; }
 html, body {
-  background: #e2e8f0 radial-gradient(#cbd5e1 1px, transparent 1px) 0 0 / 18px 18px;
+  background: #e6d9bd radial-gradient(#d3c3a0 1px, transparent 1px) 0 0 / 18px 18px;
   font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color: #0f172a;
+  color: #1c1917;
 }
 .hdr { top: env(safe-area-inset-top, 0px); }
 .nav { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); }
