@@ -11,33 +11,33 @@ export default function RentalCard({ r, item, me, actions, hint }) {
     <button onClick={onClick} className="mt-3 w-full border border-dashed border-indigo-300 text-indigo-700 text-xs font-bold rounded-lg py-2 bg-indigo-50 active:scale-95">{text}</button>
   );
   const OtpBox = ({ label, code }) => (
-    <div className="mt-3 bg-slate-900 rounded-xl p-3 text-center">
-      <div className="text-slate-400 text-xs">{label}</div>
+    <div className="mt-3 bg-stone-900 rounded-xl p-3 text-center">
+      <div className="text-stone-400 text-xs">{label}</div>
       <div className="text-3xl font-extrabold tracking-[0.4em] text-amber-300 pl-[0.4em]">{code}</div>
     </div>
   );
 
   return (
-    <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+    <div className="bg-beige rounded-2xl p-4 shadow-sm border border-stone-200">
       <div className="flex gap-3">
         <div className="w-12 h-12 rounded-xl bg-indigo-50 grid place-items-center text-2xl">{item.ic}</div>
         <div className="flex-1 min-w-0">
           <div className="font-bold text-sm leading-tight">{item.title}</div>
-          <div className="text-xs text-slate-500 mt-0.5">{mine ? 'Owner: ' : 'Requested by: '}{other} · {r.days} day{r.days > 1 ? 's' : ''}</div>
+          <div className="text-xs text-stone-500 mt-0.5">{mine ? 'Owner: ' : 'Requested by: '}{other} · {r.days} day{r.days > 1 ? 's' : ''}</div>
         </div>
         <Badge cls={STATUS_STYLE[r.status]}>{r.status}</Badge>
       </div>
 
       <div className="flex gap-1 mt-3">
-        {STEPS.map((s, k) => <div key={s} className={'h-1.5 flex-1 rounded-full ' + (k <= step ? 'bg-indigo-500' : 'bg-slate-200')} />)}
+        {STEPS.map((s, k) => <div key={s} className={'h-1.5 flex-1 rounded-full ' + (k <= step ? 'bg-indigo-500' : 'bg-stone-200')} />)}
       </div>
-      <div className="flex justify-between text-xs text-slate-600 mt-3 bg-slate-50 rounded-lg px-3 py-2">
+      <div className="flex justify-between text-xs text-stone-600 mt-3 bg-stone-50 rounded-lg px-3 py-2">
         <span>Rent <Coin n={r.rent} /></span><span>Deposit <Coin n={r.dep} /></span>
       </div>
 
       {r.status === 'REQUESTED' && (mine ? (
         <>
-          <p className="text-xs text-slate-500 mt-3">Coins are held in escrow until {other} approves.</p>
+          <p className="text-xs text-stone-500 mt-3">Coins are held in escrow until {other} approves.</p>
           <Demo text={`Demo: act as ${other} and approve`} onClick={() => actions.approve(r.id)} />
         </>
       ) : (

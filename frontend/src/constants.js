@@ -22,4 +22,4 @@ export const LEDGER_ICON = {
   DEPOSIT_REFUND: '↩️', RENT_EARNED: '💰', RENT_PAID: '🤝',
 };
 
-export const INPUT = 'w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500';
+export const INPUT = 'w-full border border-stone-300 rounded-lg px-3 py-2.5 text-sm bg-beige focus:outline-none focus:ring-2 focus:ring-indigo-500';

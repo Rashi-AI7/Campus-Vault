@@ -12,20 +12,20 @@ export default function MyRentals({ data, actions, hint }) {
 
   return (
     <div>
-      <div className="flex bg-slate-200 rounded-xl p-1 mb-4">
+      <div className="flex bg-stone-200 rounded-xl p-1 mb-4">
         {[['borrowed', 'Borrowed by Me', 0], ['listed', 'My Listed Items', pending]].map(([k, label, n]) => (
           <button key={k} onClick={() => setSub(k)}
-            className={'flex-1 py-2 rounded-lg text-sm font-bold ' + (sub === k ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500')}>
+            className={'flex-1 py-2 rounded-lg text-sm font-bold ' + (sub === k ? 'bg-beige text-indigo-700 shadow-sm' : 'text-stone-500')}>
             {label}{n > 0 && <span className="ml-1 bg-rose-500 text-white text-[10px] rounded-full px-1.5">{n}</span>}
           </button>
         ))}
       </div>
       <div className="space-y-3">
-        {sub === 'borrowed' && (borrowed.length ? borrowed.map(card) : <p className="text-center text-sm text-slate-500 py-10">You have not borrowed anything yet. Pick an item in Explore.</p>)}
+        {sub === 'borrowed' && (borrowed.length ? borrowed.map(card) : <p className="text-center text-sm text-stone-500 py-10">You have not borrowed anything yet. Pick an item in Explore.</p>)}
         {sub === 'listed' && (
           <>
-            <div className="text-xs text-slate-500">Your listings: {items.filter((i) => i.owner === me).map((i) => i.ic + ' ' + i.title).join(', ')}</div>
-            {lent.length ? lent.map(card) : <p className="text-center text-sm text-slate-500 py-10">No requests yet.</p>}
+            <div className="text-xs text-stone-500">Your listings: {items.filter((i) => i.owner === me).map((i) => i.ic + ' ' + i.title).join(', ')}</div>
+            {lent.length ? lent.map(card) : <p className="text-center text-sm text-stone-500 py-10">No requests yet.</p>}
           </>
         )}
       </div>
