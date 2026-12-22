@@ -1,6 +1,10 @@
 export const ME = 'Aarav Sharma';
 export const STARTING_BALANCE = 150;
 
+// Demo login so the seeded listings and the incoming request on the camera are reachable.
+export const DEMO_EMAIL = 'aarav@campus.edu.in';
+export const DEMO_PASSWORD = 'campus123';
+
 export const seedItems = [
   { id: 1, title: 'Black Slim-Fit Formal Blazer', cat: 'Formals', size: 'Size L', cond: 'Excellent', block: 'Block A', owner: 'Rohan Verma', rate: 40, dep: 60, hyg: 'Dry Cleaned', ic: '🧥' },
   { id: 2, title: "Men's Black Leather Formal Shoes", cat: 'Footwear', size: 'UK 9', cond: 'Good', block: 'Block C', owner: 'Kabir Singh', rate: 25, dep: 40, hyg: 'Sanitised', ic: '👞' },

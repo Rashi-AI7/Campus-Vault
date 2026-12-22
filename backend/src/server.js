@@ -1,41 +1,36 @@
 import express from 'express';
 import cors from 'cors';
 import * as store from './store.js';
-import * as auth from './auth.js';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Runs an action, then returns the fresh state plus a short message for the toast.
-const run = (fn) => (req, res) => {
+const tokenOf = (req) => (req.headers.authorization || '').replace(/^Bearer /, '');
+const send = (fn) => (req, res) => {
   try {
-    const message = fn(req.body || {}, req.params, req.user);
-    res.json({ state: store.getState(req.user), message });
+    res.json(fn(req));
   } catch (e) {
     res.status(e.status || 500).json({ error: e.message });
   }
 };
+// Runs an action as the signed-in user, then returns the fresh state plus a short message for the toast.
+const run = (fn) => send((req) => {
+  const u = store.userFor(tokenOf(req));
+  const message = fn(u, req.body || {}, req.params);
+  return { state: store.getState(u), message };
+});
 
-const open = (fn) => (req, res) => {
-  try {
-    res.json(fn(req.body || {}));
-  } catch (e) {
-    res.status(e.status || 500).json({ error: e.message });
-  }
-};
+app.post('/api/auth/signup', send((req) => store.signup(req.body || {})));
+app.post('/api/auth/login', send((req) => store.login(req.body || {})));
+app.post('/api/auth/logout', send((req) => { store.logout(tokenOf(req)); return { ok: true }; }));
 
-app.post('/api/signup', open(auth.signup));
-app.post('/api/login', open(auth.login));
-app.use('/api', auth.requireUser); // everything below needs a login
-
-app.post('/api/logout', (req, res) => { auth.logout(req); res.json({}); });
-app.get('/api/state', (req, res) => res.json({ state: store.getState(req.user) }));
-app.post('/api/rentals', run((b, p, me) => store.requestRent(me, b.itemId, b.days)));
-app.post('/api/rentals/:id/approve', run((b, p, me) => store.approve(me, +p.id)));
-app.post('/api/rentals/:id/pickup', run((b, p, me) => store.pickup(me, +p.id, b.otp)));
-app.post('/api/rentals/:id/return', run((b, p, me) => store.ret(me, +p.id, b.otp)));
-app.post('/api/items', run((b, p, me) => store.listItem(me, b)));
+app.get('/api/state', send((req) => ({ state: store.getState(store.userFor(tokenOf(req))) })));
+app.post('/api/rentals', run((u, b) => store.requestRent(u, b.itemId, b.days)));
+app.post('/api/rentals/:id/approve', run((u, b, p) => store.approve(u, +p.id)));
+app.post('/api/rentals/:id/pickup', run((u, b, p) => store.pickup(u, +p.id, b.otp)));
+app.post('/api/rentals/:id/return', run((u, b, p) => store.ret(u, +p.id, b.otp)));
+app.post('/api/items', run((u, b) => store.listItem(u, b)));
 app.post('/api/reset', run(() => { store.reset(); return 'Demo data reset'; }));
 
 export default app;

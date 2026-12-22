@@ -29,6 +29,15 @@ npm run dev
 
 Data lives in memory. Restart the backend, or `POST /api/reset`, to reset the demo.
 
+## Login
+Sign up with a name, email and password (6+ characters), or use the demo account:
+`aarav@campus.edu.in` / `campus123` (has the seeded camera listing and an incoming request).
+
+- Each account has its own wallet; listings are shared. Two accounts can rent from each other.
+- Passwords are hashed (scrypt). Sessions and accounts live in memory, like the rest of the data.
+- Auth rules: `backend/src/store.js` (signup, login). Sign-in screen: `frontend/src/pages/Auth.jsx`.
+- "Reset demo data" resets the marketplace and every wallet, but keeps accounts.
+
 ## Rental lifecycle
 `REQUESTED` -> `APPROVED` (pickup OTP) -> `PICKED UP` (return OTP) -> `RETURNED`
 
